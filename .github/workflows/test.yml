@@ -171,7 +171,7 @@ jobs:
           python benchmarks/self_bench.py --mode smoke --output benchmarks/_ci_smoke.json
 
       - name: Upload benchmark artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: benchmark-smoke
           path: llm_lab/benchmarks/_ci_smoke.json
@@ -280,7 +280,7 @@ jobs:
               --pyproject pyproject.toml
 
       - name: Upload SBOM artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: sbom-cyclonedx
           path: llm_lab/sbom.cdx.json
