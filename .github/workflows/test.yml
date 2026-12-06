@@ -20,6 +20,7 @@ permissions:
 
 jobs:
   test:
+    timeout-minutes: 30
     name: test (${{ matrix.os }} / py${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     # The codecov step on 3.11 / ubuntu posts a comment back to the PR
@@ -93,6 +94,7 @@ jobs:
           fail_ci_if_error: false
 
   security:
+    timeout-minutes: 30
     name: security scan
     runs-on: ubuntu-latest
     steps:
@@ -143,6 +145,7 @@ jobs:
           pip-audit --strict -r /tmp/llm-lab-deps.txt
 
   benchmark-smoke:
+    timeout-minutes: 30
     name: benchmark smoke
     runs-on: ubuntu-latest
     defaults:
@@ -177,6 +180,7 @@ jobs:
           path: llm_lab/benchmarks/_ci_smoke.json
 
   portfolio-test:
+    timeout-minutes: 30
     name: portfolio packages
     runs-on: ubuntu-latest
     steps:
@@ -257,6 +261,7 @@ jobs:
           python kube-eval-service/verify_evidence.py
 
   sbom:
+    timeout-minutes: 30
     name: SBOM (CycloneDX)
     runs-on: ubuntu-latest
     steps:
@@ -286,6 +291,7 @@ jobs:
           path: llm_lab/sbom.cdx.json
 
   secret-scan:
+    timeout-minutes: 30
     # Full history: a key leaked in an old commit is still a live key. The CLI is
     # used rather than gitleaks-action, which needs GITHUB_TOKEN to scan pull
     # requests and so turns every Dependabot PR red for an unrelated reason --
