@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 from llm_lab.evalops import write_json
 
@@ -47,7 +47,18 @@ def _predictions(
     return output
 
 
-def _score(rows: list[dict[str, Any]], split: str) -> dict[str, float]:
+class _SplitScore(TypedDict):
+    split: str
+    tp: int
+    fp: int
+    fn: int
+    tn: int
+    precision: float
+    recall: float
+    f1: float
+
+
+def _score(rows: list[dict[str, Any]], split: str) -> _SplitScore:
     positives = [row for row in rows if row["gold_contaminated"]]
     negatives = [row for row in rows if not row["gold_contaminated"]]
     tp = sum(row["suspect"] for row in positives)
