@@ -19,3 +19,15 @@ jobs:
           languages: python
       - uses: github/codeql-action/autobuild@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6
       - uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6
+        # GitHub default setup publishes the Python and Actions findings.
+        # Keep the independent scan and verify its SARIF without a second upload.
+        with:
+          upload: never
+          output: results
+      - name: Verify independent scan output
+        run: |
+          python - <<'PYTHON'
+          import json, pathlib
+          reports = list(pathlib.Path('results').glob('*.sarif'))
+          assert reports and all(json.loads(p.read_text())['runs'] for p in reports)
+          PYTHON
